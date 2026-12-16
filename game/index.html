@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moth &amp; Moonlight — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud" class="hidden">
+    <button id="btn-menu" class="hud-btn" title="Level map (Esc)">&#9776;</button>
+    <div id="hud-title">
+      <div id="hud-level">Level 1</div>
+      <div id="hud-name">Harbor Dawn</div>
+    </div>
+    <div id="hud-remaining" title="Differences still hiding">
+      <span id="remaining-num">7</span>
+      <span id="remaining-label">differences<br>left to find</span>
+    </div>
+    <div id="hud-stats">
+      <div class="stat"><span class="stat-label">Time</span><span id="stat-time">0:00</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span id="stat-score">0</span></div>
+      <div class="stat"><span class="stat-label">Combo</span><span id="stat-combo">&times;1</span></div>
+    </div>
+    <div id="hud-actions">
+      <button id="btn-hint" class="hud-btn wide" title="Hint (H)">&#128161; Hint <span id="hint-count">3</span></button>
+      <button id="btn-restart" class="hud-btn" title="Restart level (R)">&#8635;</button>
+      <button id="btn-sound" class="hud-btn" title="Sound on/off (M)">&#128266;</button>
+    </div>
+  </header>
+
+  <div id="progress" class="hidden"></div>
+
+  <main id="stage" class="hidden">
+    <figure class="panel-wrap">
+      <div class="panel" id="panel-left"></div>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="vs-badge" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <div class="panel" id="panel-right"></div>
+      <figcaption>Changed</figcaption>
+    </figure>
+    <div id="toast" class="hidden"></div>
+  </main>
+
+  <section id="menu">
+    <div id="menu-moon" aria-hidden="true"></div>
+    <h1>Moth <span class="amp">&amp;</span> Moonlight</h1>
+    <p class="tagline">A spot-the-difference hunt through eight hand-drawn scenes.<br>
+    Two pictures, a handful of quiet changes &mdash; find them all before the moths do.</p>
+    <div id="level-grid"></div>
+    <div id="menu-foot">
+      <span>Click either picture to mark a difference</span><span class="dot">&middot;</span>
+      <span><kbd>H</kbd> hint</span><span class="dot">&middot;</span>
+      <span><kbd>R</kbd> restart</span><span class="dot">&middot;</span>
+      <span>Wrong clicks cost 3 seconds</span>
+    </div>
+    <div id="menu-total" class="hidden"></div>
+  </section>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <div id="overlay-stars"></div>
+      <h2 id="overlay-title">Scene complete!</h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-stats"></div>
+      <div id="overlay-buttons">
+        <button id="btn-again" class="big-btn ghost">Replay</button>
+        <button id="btn-next" class="big-btn">Next scene &#8594;</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
